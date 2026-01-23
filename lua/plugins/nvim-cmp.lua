@@ -36,8 +36,10 @@ return {
       "hrsh7th/cmp-buffer",
       "hrsh7th/cmp-nvim-lsp",
       "saadparwaiz1/cmp_luasnip",
+      "L3MON4D3/LuaSnip",
     },
-    version = false,
+    enabled = true,
+    -- version = false,
     event = "InsertEnter",
     config = function()
       local cmp = require("cmp")

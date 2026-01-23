@@ -2,6 +2,9 @@
 return {
   {
     "zbirenbaum/copilot.lua",
+    dependencies = {
+      "hrsh7th/nvim-cmp",
+    },
     cmd = "Copilot",
     event = "InsertEnter",
     opts = {
