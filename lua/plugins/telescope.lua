@@ -1,6 +1,11 @@
 return {
   "nvim-telescope/telescope.nvim",
-  tag = "0.1.8",
+  version = "*",
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    -- optional but recommended
+    { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+  },
   init = function()
     local builtin = require("telescope.builtin")
     vim.keymap.set("n", "<leader>ff", builtin.find_files, {})
