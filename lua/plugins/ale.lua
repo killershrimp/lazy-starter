@@ -15,13 +15,16 @@ return {
       lua = { "lua_language_server" },
       python = { "flake8" },
     }
+    local js_fixers = { "prettier", "eslint" }
     g.ale_fixers = {
       c = { "clang-format", "clangtidy" },
       cpp = { "clang-format", "clangtidy" },
       css = { "prettier" },
       html = { "prettier" },
       java = { "google_java_format" },
-      javascript = { "prettier" },
+      javascript = js_fixers,
+      typescript = js_fixers,
+      typescriptreact = js_fixers,
       python = { "black", "isort", "yapf" },
     }
 

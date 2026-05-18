@@ -113,6 +113,16 @@ return {
       d(1, get_visual),
     }, { condition = in_text })
   ),
+  s(
+    { trig = "([^%a])pff", regTrig = true, wordTrig = false, snippetType = "autosnippet", dscr = "LaTeX fraction" },
+    fmta("<>\\frac{\\partial <>}{\\partial <>}", {
+      f(function(_, snip)
+        return snip.captures[1]
+      end),
+      d(1, get_visual),
+      i(2),
+    }, { condition = in_mathzone })
+  ),
 
   s(
     { trig = "([^%a])ff", regTrig = true, wordTrig = false, snippetType = "autosnippet", dscr = "LaTeX fraction" },
@@ -143,11 +153,11 @@ return {
     },
     fmt( -- The snippet code actually looks like the equation environment it produces.
       [[
-      \begin{question}
+      \begin{question}{<>}
           <>
       \end{question}
     ]],
-      { i(1) },
+      { i(1), i(2) },
       { delimiters = "<>" },
       { condition = in_text }
     )
@@ -179,4 +189,14 @@ return {
     wordTrig = false,
     snippetType = "autosnippet",
   }, fmta("^{-1} <>", { i(1) }, { condition = in_mathzone })),
+  s({
+    trig = "fif",
+    wordTrig = true,
+    snippetType = "autosnippet",
+  }, fmta("\\int_{-\\infty}^{\\infty} <>", { i(1) }, { condition = in_mathzone })),
+  s({
+    trig = "cmm",
+    wordTrig = false,
+    snippetType = "autosnippet",
+  }, fmta("\\comm{<>}{<>}", { i(1), i(2) }, { condition = in_mathzone })),
 }
