@@ -5,17 +5,18 @@ return {
     -- Configuration goes here.
     local g = vim.g
 
+    local js_fixers = { "prettier", "eslint" }
     g.ale_linters = {
       c = { "clangd" },
       cpp = { "clangd" },
       css = { "prettier" },
       html = { "prettier" },
       -- java = { "checkstyle", "eclipselsp" },
-      javascript = { "prettier" },
+      javascript = js_fixers,
+      typescript = js_fixers,
       lua = { "lua_language_server" },
       python = { "flake8" },
     }
-    local js_fixers = { "prettier", "eslint" }
     g.ale_fixers = {
       c = { "clang-format", "clangtidy" },
       cpp = { "clang-format", "clangtidy" },
