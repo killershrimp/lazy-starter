@@ -8,3 +8,6 @@ vim.keymap.set("n", "<leader>ccd", "<cmd>Copilot disable<CR>", { desc = "Disable
 -- run last command easily
 local def_opts = { silent = false, noremap = true }
 vim.keymap.set({ "n", "v" }, "<CR>", ":<up>", def_opts)
+
+-- for shitty macos terminal
+vim.keymap.set({ "n", "t" }, "<C-_>", "<cmd>ToggleTerm<cr>")
